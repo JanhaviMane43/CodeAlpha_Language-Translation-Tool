@@ -1,0 +1,184 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Language Translation Tool</title>
+
+<style><<!
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    width:450px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+}
+
+textarea{
+    width:100%;
+    height:100px;
+    padding:10px;
+    margin:10px 0;
+}
+
+select,button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+}
+
+.output{
+    margin-top:20px;
+    background:#eee;
+    padding:10px;
+    min-height:80px;
+    border-radius:5px;
+}
+
+.copy-btn{
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.translate-btn{
+    background:blue;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.speak-btn{
+    background:orange;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Language Translation Tool</h2>
+
+<textarea id="inputText"
+placeholder="Enter text here"></textarea>
+
+<label>Source Language</label>
+<select id="sourceLang">
+<option value="en">English</option>
+<option value="hi">Hindi</option>
+<option value="mr">Marathi</option>
+<option value="fr">French</option>
+<option value="es">Spanish</option>
+</select>
+
+<label>Target Language</label>
+<select id="targetLang">
+<option value="hi">Hindi</option>
+<option value="en">English</option>
+<option value="mr">Marathi</option>
+<option value="fr">French</option>
+<option value="es">Spanish</option>
+</select>
+
+<button class="translate-btn" onclick="translateText()">
+Translate
+</button>
+
+<div class="output" id="result">
+Translated text will appear here
+</div>
+
+<button class="copy-btn" onclick="copyText()">
+Copy Text
+</button>
+
+<button class="speak-btn" onclick="speakText()">
+Text To Speech
+</button>
+
+</div>
+
+<script>
+
+async function translateText(){
+
+let text=document.getElementById("inputText").value;
+
+let source=document.getElementById("sourceLang").value;
+
+let target=document.getElementById("targetLang").value;
+
+if(text===""){
+alert("Please enter text");
+return;
+}
+
+let url=
+`https://api.mymemory.translated.net/get?q=${text}&langpair=${source}|${target}`;
+
+try{
+
+let response=await fetch(url);
+
+let data=await response.json();
+
+document.getElementById("result").innerText=
+data.responseData.translatedText;
+
+}
+
+catch(error){
+
+document.getElementById("result").innerText=
+"Translation Failed";
+
+}
+
+}
+
+
+function copyText(){
+
+let text=
+document.getElementById("result").innerText;
+
+navigator.clipboard.writeText(text);
+
+alert("Copied Successfully");
+
+}
+
+function speakText(){
+
+let text=
+document.getElementById("result").innerText;
+
+let speech=
+new SpeechSynthesisUtterance(text);
+
+window.speechSynthesis.speak(speech);
+
+}
+
+</script>
+
+</body>
+</html>
